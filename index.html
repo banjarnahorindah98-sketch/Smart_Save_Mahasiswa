@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SmartSave Mahasiswa</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="loginView" class="login-screen">
+    <section class="login-card">
+      <img class="login-logo" src="assets/smartsave-logo.png" alt="Logo SmartSave Mahasiswa">
+      <h1>Selamat Datang di SmartSave</h1>
+      <p class="login-subtitle">Kelola uangmu, wujudkan impianmu.</p>
+      <form id="loginForm">
+        <label for="loginUsername">USERNAME</label><input id="loginUsername" autocomplete="username" required>
+        <label for="loginPassword">PASSWORD</label><input id="loginPassword" type="password" autocomplete="current-password" required>
+        <button class="primary-button" type="submit">MASUK</button>
+      </form>
+      <button class="register-button" id="showRegister">＋ Buat akun baru</button>
+    </section>
+  </main>
+
+  <main id="appView" class="app-shell hidden">
+    <header class="topbar">
+      <div class="brand-area"><img src="assets/smartsave-logo.webp" alt="Logo SmartSave"><div><h1>SmartSave Mahasiswa</h1><p id="greeting">Yuk kelola keuanganmu hari ini.</p></div></div>
+      <button id="logoutButton" class="soft-button pink">Keluar</button>
+    </header>
+
+    <section class="summary-grid">
+      <article class="metric-card peach"><div><h2>Saldo tersedia</h2><strong id="balanceValue">Rp0</strong></div><img src="assets/purse.png" alt=""></article>
+      <article class="metric-card mint"><div><h2>Total pemasukan</h2><strong id="incomeValue">Rp0</strong></div><img src="assets/money.png" alt=""></article>
+      <article class="metric-card pink"><div><h2>Total pengeluaran</h2><strong id="expenseValue">Rp0</strong></div><img src="assets/receipt.png" alt=""></article>
+    </section>
+
+    <section class="budget-card">
+      <div class="budget-topline"><div><span class="eyebrow">PENGATURAN UANG HARIAN</span><h2>Batas pengeluaran hari ini</h2><p id="budgetSubtitle">Atur jumlah uang dan lama penggunaan untuk mulai menghitung anggaran harian.</p></div><img src="assets/calendar.png" alt="Kalender"></div>
+      <div class="budget-stats">
+        <div><span>Batas hari ini</span><strong id="dailyLimitValue">Belum diatur</strong></div>
+        <div><span>Sudah digunakan</span><strong id="spentTodayValue">Rp0</strong></div>
+        <div><span>Sisa batas</span><strong id="dailyRemainingValue">—</strong></div>
+      </div>
+      <div class="budget-progress"><div id="budgetProgressFill"></div></div>
+      <div class="budget-bottom"><p id="budgetStatus">Mulai dengan mengatur anggaran dan jumlah hari.</p><div><span>Tabungan bebas</span><strong id="freeSavingsValue">Rp0</strong></div></div>
+      <button id="setupBudget" class="soft-button blue">⚙ Atur anggaran</button>
+    </section>
+
+    <section class="content-grid">
+      <article class="section-card"><div class="section-heading"><h2>Transaksi terbaru</h2><p>Riwayat pemasukan dan pengeluaran</p></div><div id="transactionList" class="stack-list"></div></article>
+      <article class="section-card"><div class="section-heading"><h2>Wishlist impian</h2><p>Pantau target tabunganmu</p></div><div id="wishlistList" class="stack-list"></div></article>
+    </section>
+    <nav class="action-bar" aria-label="Aksi SmartSave">
+      <button class="soft-button mint" id="addIncome">＋ Pemasukan</button>
+      <button class="soft-button pink" id="addExpense">－ Pengeluaran</button>
+      <button class="soft-button peach" id="addWishlist">♡ Wishlist</button>
+      <button class="soft-button blue" id="addSaving">✦ Alokasikan tabungan</button>
+      <button class="soft-button mint" id="addEmergency">♧ Dana cadangan</button>
+    </nav>
+  </main>
+  <dialog id="formDialog"><form id="dialogForm" method="dialog"><h2 id="dialogTitle">SmartSave</h2><div id="dialogFields"></div><div class="dialog-actions"><button type="button" class="soft-button" id="cancelDialog">Batal</button><button type="submit" class="soft-button blue">Simpan</button></div></form></dialog>
+  <div id="toast" role="status" class="toast"></div>
+  <script src="script.js"></script>
+</body></html>
